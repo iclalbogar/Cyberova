@@ -1,0 +1,273 @@
+<?xml version="1.0" ?>
+<robot name="robot_kol" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find robot_kol_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find robot_kol_description)/urdf/robot_kol.trans" />
+<xacro:include filename="$(find robot_kol_description)/urdf/robot_kol.gazebo" />
+
+<link name="world"/>
+<joint name="world_to_base_joint" type="fixed">
+  <parent link="world"/>
+  <child link="base_link"/>
+  <origin xyz="0 0 0" rpy="0 0 0"/>
+</joint>
+
+<link name="base_link">
+  <inertial>
+    <origin xyz="-0.07120400538771546 0.0019991614682478434 0.04661377735460723" rpy="0 0 0"/>
+    <mass value="2.0168511403724487"/>
+    <inertia ixx="0.002978" iyy="0.01531" izz="0.015135" ixy="0.0" iyz="0.0" ixz="-0.000408"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find robot_kol_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find robot_kol_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="base_ust_1">
+  <inertial>
+    <origin xyz="-0.003442428439398078 0.000309931667086582 0.0560064785678894" rpy="0 0 0"/>
+    <mass value="3.1761784962923922"/>
+    <inertia ixx="0.007337" iyy="0.006723" izz="0.003528" ixy="-6.3e-05" iyz="-2.7e-05" ixz="0.000263"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.031633 -0.001999 -0.088921" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find robot_kol_description)/meshes/base_ust_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.031633 -0.001999 -0.088921" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find robot_kol_description)/meshes/base_ust_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="mid_alt_1">
+  <inertial>
+    <origin xyz="-0.05390960068557351 -0.07744904956528303 0.23149844791113794" rpy="0 0 0"/>
+    <mass value="3.956469494394362"/>
+    <inertia ixx="0.039919" iyy="0.04126" izz="0.012763" ixy="-0.000905" iyz="0.01119" ixz="0.003979"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.054522 0.000256 -0.180821" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find robot_kol_description)/meshes/mid_alt_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.054522 0.000256 -0.180821" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find robot_kol_description)/meshes/mid_alt_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="mid_1">
+  <inertial>
+    <origin xyz="-0.02300569687941685 0.027002956853687213 0.09185159324226139" rpy="0 0 0"/>
+    <mass value="1.8310478189106831"/>
+    <inertia ixx="0.006072" iyy="0.006195" izz="0.002838" ixy="7.4e-05" iyz="-0.000991" ixz="0.000131"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.045449 0.103776 -0.472887" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find robot_kol_description)/meshes/mid_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.045449 0.103776 -0.472887" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find robot_kol_description)/meshes/mid_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="mid_ust_1">
+  <inertial>
+    <origin xyz="0.0038093658670123216 0.038667020829030105 0.14497024080991538" rpy="0 0 0"/>
+    <mass value="2.9355816199290103"/>
+    <inertia ixx="0.027285" iyy="0.027255" izz="0.006052" ixy="-0.000427" iyz="-0.00608" ixz="-0.000487"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.02298 0.055639 -0.64341" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find robot_kol_description)/meshes/mid_ust_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.02298 0.055639 -0.64341" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find robot_kol_description)/meshes/mid_ust_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="grapper_alt_v1_1">
+  <inertial>
+    <origin xyz="0.03285642392822264 0.06166208195331119 -0.039835696425155054" rpy="0 0 0"/>
+    <mass value="1.7225355497469532"/>
+    <inertia ixx="0.00198" iyy="0.002161" izz="0.00236" ixy="-1.6e-05" iyz="0.000238" ixz="-1.1e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.019136 -0.008422 -0.917312" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find robot_kol_description)/meshes/grapper_alt_v1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.019136 -0.008422 -0.917312" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find robot_kol_description)/meshes/grapper_alt_v1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="graooer_1">
+  <inertial>
+    <origin xyz="-0.015907862367981335 0.0747312178285681 -0.05000851625077374" rpy="0 0 0"/>
+    <mass value="0.913623284147307"/>
+    <inertia ixx="0.003235" iyy="0.001678" izz="0.001872" ixy="0.000415" iyz="0.000346" ixz="2.7e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.006211 -0.10633 -0.853003" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find robot_kol_description)/meshes/graooer_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.006211 -0.10633 -0.853003" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find robot_kol_description)/meshes/graooer_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="base_joint" type="continuous">
+  <origin xyz="0.031633 0.001999 0.088921" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="base_ust_1"/>
+  <axis xyz="0 0 1"/> </joint>
+
+<joint name="alt" type="revolute">
+  <origin xyz="0.022889 -0.002255 0.0919" rpy="0 0 0"/>
+  <parent link="base_ust_1"/>
+  <child link="mid_alt_1"/>
+  <axis xyz="0 1 0"/> <limit upper="1.570796" lower="-1.570796" effort="100" velocity="100"/>
+</joint>
+
+<joint name="mid" type="revolute">
+  <origin xyz="-0.009073 -0.10352 0.292066" rpy="0 0 0"/>
+  <parent link="mid_alt_1"/>
+  <child link="mid_1"/>
+  <axis xyz="0 1 0"/> <limit upper="1.570796" lower="-1.570796" effort="100" velocity="100"/>
+</joint>
+
+<joint name="mid_ust" type="continuous">
+  <origin xyz="-0.022469 0.048137 0.170523" rpy="0 0 0"/>
+  <parent link="mid_1"/>
+  <child link="mid_ust_1"/>
+  <axis xyz="1 0 0"/> </joint>
+
+<joint name="grapper_alt" type="continuous">
+  <origin xyz="-0.042116 0.064061 0.273902" rpy="0 0 0"/>
+  <parent link="mid_ust_1"/>
+  <child link="grapper_alt_v1_1"/>
+  <axis xyz="1 0 0"/> </joint>
+
+<joint name="grapper_alt_yan" type="continuous">
+  <origin xyz="0.025347 0.097908 -0.064309" rpy="0 0 0"/>
+  <parent link="grapper_alt_v1_1"/>
+  <child link="graooer_1"/>
+  <axis xyz="1 0 0"/> </joint>
+
+<ros2_control name="RobotHardware" type="system">
+    <hardware>
+        <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+    </hardware>
+
+    <joint name="base_joint">
+        <param name="min_position">-3.1415926535</param>
+        <param name="max_position">3.1415926535</param>
+        <command_interface name="position">
+            <param name="min">-3.1415926535</param>
+            <param name="max">3.1415926535</param>
+        </command_interface>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="alt">
+        <param name="min_position">-1.570796</param>
+        <param name="max_position">1.570796</param>
+        <command_interface name="position">
+            <param name="min">-1.570796</param>
+            <param name="max">1.570796</param>
+        </command_interface>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="mid">
+        <param name="min_position">-1.570796</param>
+        <param name="max_position">1.570796</param>
+        <command_interface name="position">
+            <param name="min">-1.570796</param>
+            <param name="max">1.570796</param>
+        </command_interface>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="mid_ust">
+        <param name="min_position">-3.1415926535</param>
+        <param name="max_position">3.1415926535</param>
+        <command_interface name="position">
+            <param name="min">-3.1415926535</param>
+            <param name="max">3.1415926535</param>
+        </command_interface>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="grapper_alt">
+        <param name="min_position">-3.1415926535</param>
+        <param name="max_position">3.1415926535</param>
+        <command_interface name="position">
+            <param name="min">-3.1415926535</param>
+            <param name="max">3.1415926535</param>
+        </command_interface>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="grapper_alt_yan">
+        <param name="min_position">-3.1415926535</param>
+        <param name="max_position">3.1415926535</param>
+        <command_interface name="position">
+            <param name="min">-3.1415926535</param>
+            <param name="max">3.1415926535</param>
+        </command_interface>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+    </joint>
+
+</ros2_control>
+
+</robot>
